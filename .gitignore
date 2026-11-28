@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables — NEVER commit API keys
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files (large datasets)
+data/*.csv
+data/*.jsonl
+!data/sample_headlines.jsonl
+
+# SQLite cache
+*.db
+*.sqlite3
