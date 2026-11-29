@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from groq import Groq
 from pydantic import ValidationError
 
-from backend.models import ArticleInput, ClickbaitScore, LABEL_MAP
+from backend.models import ArticleInput
 from backend.client import evaluate_article
 
 load_dotenv()  # loads GROQ_API_KEY from .env
@@ -77,11 +77,6 @@ def main() -> None:
             print(f"  🎣 Manipulacja: {result.manipulation}")
             print(f"  ✏️  Uczciwy tytuł: {result.honest_title}")
             print(f"  💡 Podsumowanie: {result.reasoning}")
-
-            # Validate label consistency
-            expected = LABEL_MAP.get(result.score)
-            if result.label != expected:
-                print(f"  ⚠️  Label mismatch: model said '{result.label}', expected '{expected}'")
 
         except ValidationError as e:
             print(f"  ❌ Pydantic validation error: {e}")
