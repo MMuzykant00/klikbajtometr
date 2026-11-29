@@ -1,6 +1,6 @@
 """Pydantic models for Klikbajtometr — schema validation for LLM output."""
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from enum import IntEnum
 
 
@@ -55,6 +55,15 @@ class ClickbaitScore(BaseModel):
         if v not in valid:
             raise ValueError(f"Label '{v}' not in {valid}")
         return v
+
+    @model_validator(mode="after")
+    def label_must_match_score(self) -> "ClickbaitScore":
+        if self.label != self.expected_label:
+            raise ValueError(
+                f"Label '{self.label}' does not match score {self.score} "
+                f"(expected '{self.expected_label}')"
+            )
+        return self
 
 class ArticleInput(BaseModel):
     """Input: article title + content to evaluate."""
