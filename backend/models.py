@@ -71,6 +71,7 @@ class Annotation(BaseModel):
     """
     annotator: str = Field(pattern=r"^(human|llm):\S+$")
     score: int = Field(ge=1, le=5)
+    note: str | None = None  # annotator's comment, e.g. doubts or "skip"
 
 
 class DatasetRecord(BaseModel):

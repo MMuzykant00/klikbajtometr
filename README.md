@@ -58,6 +58,8 @@ klikbajtometr/
 │   ├── client.py              # Groq API client + response parsing
 │   └── prompts/
 │       └── system_prompt.txt  # Prompt LLM-as-judge (po polsku)
+├── docs/
+│   └── annotation_guidelines.md # Jak oceniać artykuły (anotacja ludzka)
 ├── extension/                 # Chrome Extension (Manifest V3) — TODO
 ├── data/
 │   └── sample_headlines.jsonl # Artykuły testowe + anotacje (z pochodzeniem)
