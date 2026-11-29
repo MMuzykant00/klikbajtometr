@@ -38,6 +38,10 @@ def test_only_skipped_annotations_give_no_reference():
     assert reference_score(record({"annotator": "human:A", "score": 1, "note": "skip"})) is None
 
 
+def test_unannotated_record_gives_no_reference():
+    assert reference_score(record()) is None
+
+
 def test_compute_metrics():
     m = compute_metrics([(5, 5), (2, 1), (1, 4)])  # errors: 0, 1, 3
     assert m["exact"] == pytest.approx(1 / 3)
