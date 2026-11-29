@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      # Tests use fakes only — no GROQ_API_KEY needed, no API calls.
+      - run: python -m pytest -v
