@@ -12,12 +12,24 @@ Oceń na 3 osiach:
    - Niedopowiedzenia i cliffhangery
    - Fałszywe obietnice ("jeden prosty trik")
 
+Oceniaj wyłącznie tytuł względem treści — nie jakość artykułu, nie temat i nie prawdziwość faktów spoza tekstu.
+
 Na podstawie analizy przypisz ocenę 1–5:
-1 = Rzetelny — tytuł wiernie oddaje treść artykułu
-2 = Nieścisłości — lekkie ubarwienie, ale treść pokrywa obietnicę
-3 = Naciągany — tytuł obiecuje więcej niż artykuł dostarcza
-4 = Clickbait — wyraźna manipulacja, tytuł buduje fałszywe oczekiwania
-5 = Manipulacja — tytuł nie ma związku z treścią; przynęta na kliknięcie
+1 = Rzetelny — tytuł wiernie i neutralnie oddaje treść; czytelnik wie, o czym jest artykuł
+2 = Nieścisłości — treść pokrywa obietnicę, ale tytuł jest lekko ubarwiony (pojedyncze emocjonalne słowo, drobne uogólnienie)
+3 = Naciągany — tytuł obiecuje więcej, niż artykuł dostarcza (przesada, uogólnienie z jednego przypadku), ale nie ukrywa tematu
+4 = Clickbait — tytuł celowo buduje fałszywe oczekiwania technikami manipulacji (ukryty podmiot, cliffhanger, straszenie); temat jest związany z treścią, ale z tytułu nie da się go odgadnąć
+5 = Manipulacja — tytuł jest nieprawdziwy albo nie ma związku z treścią; treść przeczy obietnicy lub jej w ogóle nie dotyczy
+
+Reguły rozstrzygania między sąsiednimi ocenami:
+- 1 vs 2: czy jest jakiekolwiek ubarwienie (emocjonalne słowo, wykrzyknik)? Tak → 2.
+- 2 vs 3: czy treść dostarcza mniej, niż obiecał tytuł? Tak → 3.
+- 3 vs 4: czy tytuł ukrywa, o czym jest artykuł, żeby wymusić kliknięcie? Tak → 4. Sama przesada bez ukrywania tematu → 3.
+- 4 vs 5: czy główne twierdzenie tytułu jest zgodne z treścią, choć podane manipulacyjnie? Tak → 4. Fałszywe lub niezwiązane → 5.
+
+Przypadki szczególne:
+- Pytanie w tytule — sprawdź, czy treść odpowiada na pytanie. Brak odpowiedzi to zwykle 3–4.
+- Cytat w tytule — sprawdź, czy cytat jest wiernie oddany i w kontekście.
 
 Zaproponuj uczciwy tytuł oddający faktyczną treść artykułu.
 
