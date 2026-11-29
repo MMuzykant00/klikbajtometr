@@ -17,6 +17,16 @@ SYSTEM_PROMPT = PROMPT_PATH.read_text(encoding="utf-8")
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 
+class EmptyLLMResponseError(Exception):
+    """LLM returned no text content (e.g. reasoning used up the token limit)."""
+
+    def __init__(self, finish_reason: str | None):
+        self.finish_reason = finish_reason
+        super().__init__(
+            f"LLM returned empty content (finish_reason={finish_reason!r})"
+        )
+
+
 def evaluate_article(
     article: ArticleInput,
     client: Groq,
@@ -35,6 +45,7 @@ def evaluate_article(
         ClickbaitScore — validated, structured result
 
     Raises:
+        EmptyLLMResponseError: LLM returned no content (check finish_reason)
         ValidationError: LLM returned invalid/incomplete JSON
         json.JSONDecodeError: LLM response wasn't valid JSON
     """
@@ -49,7 +60,16 @@ def evaluate_article(
         ],
     )
 
-    raw_text = response.choices[0].message.content.strip()
+    choice = response.choices[0]
+    content = choice.message.content
+
+    # Reasoning models can spend all tokens on hidden reasoning and return
+    # no content (finish_reason="length") — fail with a clear error instead
+    # of an AttributeError on None.
+    if not content or not content.strip():
+        raise EmptyLLMResponseError(choice.finish_reason)
+
+    raw_text = content.strip()
 
     # Strip markdown code fences if the model wraps JSON in them
     if raw_text.startswith("```"):
