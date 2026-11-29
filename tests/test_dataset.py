@@ -39,5 +39,11 @@ def test_invalid_record_reports_line_number(tmp_path):
         load_dataset(path)
 
 
+def test_record_without_annotations_is_valid(tmp_path):
+    unannotated = {k: v for k, v in RECORD.items() if k != "annotations"}
+    path = write_jsonl(tmp_path / "d.jsonl", [json.dumps(unannotated)])
+    assert load_dataset(path)[0].annotations == []
+
+
 def test_repo_sample_dataset_is_valid():
     assert len(load_dataset("data/sample_headlines.jsonl")) > 0

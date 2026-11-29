@@ -75,9 +75,14 @@ class Annotation(BaseModel):
 
 
 class DatasetRecord(BaseModel):
-    """One line of data/*.jsonl — an article plus its annotations."""
+    """One line of data/*.jsonl — an article plus its annotations.
+
+    `annotations` may be empty: a freshly collected article waits in the
+    dataset until someone annotates it (annotate.py). Evaluation skips
+    records without a usable reference score.
+    """
     id: str
     title: str
     content: str
     source: str
-    annotations: list[Annotation] = Field(min_length=1)
+    annotations: list[Annotation] = Field(default_factory=list)
