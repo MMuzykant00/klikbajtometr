@@ -45,4 +45,4 @@ def test_paired_scores_uses_only_records_rated_by_both():
                {"annotator": "human:B", "score": 1, "note": "skip"}),  # B skipped
         record("4", {"annotator": "human:B", "score": 5}, {"annotator": "human:A", "score": 4}),
     ]
-    assert paired_scores(records, "human:A", "human:B") == ([2, 4], [3, 5])
+    assert paired_scores(records, "human:A", "human:B") == (["1", "4"], [2, 4], [3, 5])

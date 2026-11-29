@@ -7,11 +7,13 @@ SCALE = range(1, 6)
 
 def paired_scores(
     records: list[DatasetRecord], annotator_a: str, annotator_b: str
-) -> tuple[list[int], list[int]]:
+) -> tuple[list[str], list[int], list[int]]:
     """Scores of two annotators on the records both of them rated.
 
+    Returns (record ids, scores of A, scores of B), aligned by position.
     Annotations noted "skip" don't count as a rating.
     """
+    ids: list[str] = []
     a_scores: list[int] = []
     b_scores: list[int] = []
     for record in records:
@@ -19,9 +21,10 @@ def paired_scores(
             a.annotator: a.score for a in record.annotations if a.note != "skip"
         }
         if annotator_a in by_annotator and annotator_b in by_annotator:
+            ids.append(record.id)
             a_scores.append(by_annotator[annotator_a])
             b_scores.append(by_annotator[annotator_b])
-    return a_scores, b_scores
+    return ids, a_scores, b_scores
 
 
 def quadratic_weighted_kappa(a: list[int], b: list[int]) -> float | None:
