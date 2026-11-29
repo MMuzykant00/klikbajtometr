@@ -60,7 +60,7 @@ klikbajtometr/
 │       └── system_prompt.txt  # Prompt LLM-as-judge (po polsku)
 ├── extension/                 # Chrome Extension (Manifest V3) — TODO
 ├── data/
-│   └── sample_headlines.jsonl # Artykuły testowe z oceną ludzką
+│   └── sample_headlines.jsonl # Artykuły testowe + anotacje (z pochodzeniem)
 ├── evaluate.py                # Skrypt testowy — 3 przykładowe artykuły
 ├── requirements.txt
 └── .env.example               # Szablon — NIE COMMITUJ .env!

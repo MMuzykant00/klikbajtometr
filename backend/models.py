@@ -61,3 +61,22 @@ class ArticleInput(BaseModel):
     title: str = Field(min_length=5, description="Tytuł artykułu")
     content: str = Field(min_length=50, description="Treść artykułu (min. 50 znaków)")
     source_url: str | None = Field(default=None, description="URL artykułu (opcjonalny)")
+
+
+class Annotation(BaseModel):
+    """One reference score for an article, with its provenance.
+
+    `annotator` says who produced the score, e.g. "human:A" or
+    "llm:claude-chat". Only "human:*" annotations count as ground truth.
+    """
+    annotator: str = Field(pattern=r"^(human|llm):\S+$")
+    score: int = Field(ge=1, le=5)
+
+
+class DatasetRecord(BaseModel):
+    """One line of data/*.jsonl — an article plus its annotations."""
+    id: str
+    title: str
+    content: str
+    source: str
+    annotations: list[Annotation] = Field(min_length=1)
