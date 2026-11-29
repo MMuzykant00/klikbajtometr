@@ -1,12 +1,10 @@
 """Groq API client for Klikbajtometr."""
 
-import json
 from pathlib import Path
 
 from groq import Groq
-from pydantic import ValidationError
 
-from backend.models import ArticleInput, ClickbaitScore
+from backend.models import LABEL_MAP, ArticleInput, ClickbaitScore
 
 
 # Load system prompt from file
@@ -15,6 +13,29 @@ SYSTEM_PROMPT = PROMPT_PATH.read_text(encoding="utf-8")
 
 # Default model — Groq free tier
 DEFAULT_MODEL = "openai/gpt-oss-120b"
+
+
+def build_response_schema() -> dict:
+    """JSON Schema sent to Groq for structured output.
+
+    Generated from the Pydantic model, so prompt-side and code-side
+    schemas can't drift apart. Strict mode needs additionalProperties=false;
+    the label enum stops the model from inventing labels.
+    """
+    schema = ClickbaitScore.model_json_schema()
+    schema["additionalProperties"] = False
+    schema["properties"]["label"]["enum"] = list(LABEL_MAP.values())
+    return schema
+
+
+RESPONSE_FORMAT = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "clickbait_score",
+        "strict": True,
+        "schema": build_response_schema(),
+    },
+}
 
 
 class EmptyLLMResponseError(Exception):
@@ -46,8 +67,8 @@ def evaluate_article(
 
     Raises:
         EmptyLLMResponseError: LLM returned no content (check finish_reason)
-        ValidationError: LLM returned invalid/incomplete JSON
-        json.JSONDecodeError: LLM response wasn't valid JSON
+        ValidationError: response doesn't match ClickbaitScore (kept as a
+            safety net — strict mode should already prevent this)
     """
     user_message = f"TYTUŁ: {article.title}\n\nTREŚĆ: {article.content}"
 
@@ -58,6 +79,7 @@ def evaluate_article(
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_message},
         ],
+        response_format=RESPONSE_FORMAT,
     )
 
     choice = response.choices[0]
@@ -69,15 +91,4 @@ def evaluate_article(
     if not content or not content.strip():
         raise EmptyLLMResponseError(choice.finish_reason)
 
-    raw_text = content.strip()
-
-    # Strip markdown code fences if the model wraps JSON in them
-    if raw_text.startswith("```"):
-        raw_text = raw_text.split("\n", 1)[1]  # remove first line (```json)
-        raw_text = raw_text.rsplit("```", 1)[0]  # remove closing ```
-        raw_text = raw_text.strip()
-
-    parsed = json.loads(raw_text)
-    result = ClickbaitScore(**parsed)
-
-    return result
+    return ClickbaitScore.model_validate_json(content)
