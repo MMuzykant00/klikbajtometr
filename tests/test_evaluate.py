@@ -43,3 +43,25 @@ def test_compute_metrics():
     assert m["exact"] == pytest.approx(1 / 3)
     assert m["within_1"] == pytest.approx(2 / 3)
     assert m["mae"] == pytest.approx(4 / 3)
+
+
+def test_file_sha256_changes_with_content(tmp_path):
+    from evaluate import file_sha256
+
+    p = tmp_path / "prompt.txt"
+    p.write_text("v1", encoding="utf-8")
+    h1 = file_sha256(p)
+    p.write_text("v2", encoding="utf-8")
+    assert len(h1) == 12 and file_sha256(p) != h1
+
+
+def test_save_run_writes_json_named_by_time_and_model(tmp_path):
+    import json
+
+    from evaluate import save_run
+
+    run = {"timestamp": "2026-11-29T15:30:00+00:00", "model": "openai/gpt-oss-120b",
+           "metrics": {"mae": 0.5}}
+    path = save_run(run, tmp_path / "results")
+    assert path.name == "20261129T153000_openai_gpt-oss-120b.json"
+    assert json.loads(path.read_text(encoding="utf-8")) == run

@@ -33,3 +33,6 @@ data/*.jsonl
 # SQLite cache
 *.db
 *.sqlite3
+
+# Evaluation runs (commit chosen ones with git add -f)
+results/
